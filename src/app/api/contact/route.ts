@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
-import { bookingEmail } from "@/lib/data";
+import { bookingEmail, senderEmail } from "@/lib/data";
 
 export async function POST(request: Request) {
   const { nombre, email, asunto, mensaje } = await request.json();
@@ -25,7 +25,7 @@ export async function POST(request: Request) {
 
   try {
     const { error } = await resend.emails.send({
-      from: "The Antarctica Project <onboarding@resend.dev>",
+      from: senderEmail,
       to: bookingEmail,
       replyTo: email,
       subject: `[Sitio web] ${asunto}`,

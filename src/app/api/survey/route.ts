@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { getDb } from "@/lib/db";
-import { bookingEmail } from "@/lib/data";
+import { bookingEmail, senderEmail } from "@/lib/data";
 
 const ERA_LABELS: Record<string, string> = {
   origins: "Desde los inicios / Sencillo Reset (2012)",
@@ -147,7 +147,7 @@ export async function POST(request: Request) {
 
     try {
       await resend.emails.send({
-        from: "The Antarctica Project <onboarding@resend.dev>",
+        from: senderEmail,
         to: bookingEmail,
         replyTo: email || undefined,
         subject: "Nueva respuesta a la encuesta de fans",

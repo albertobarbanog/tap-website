@@ -426,6 +426,9 @@ export const members: Member[] = [
 ];
 
 export const bookingEmail = "theantarcticaprojectinfo@gmail.com";
+// Must belong to the domain verified in Resend.
+export const senderEmail =
+  "The Antarctica Project <hola@novedades.theantarcticaproject.com>";
 
 export const merchUrl =
   "https://www.merchprojectcl.cl/catalogo/the-antarctica-project";
