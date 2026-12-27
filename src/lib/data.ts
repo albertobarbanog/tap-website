@@ -433,4 +433,8 @@ export const senderEmail =
 export const merchUrl =
   "https://www.merchprojectcl.cl/catalogo/the-antarctica-project";
 
-export const latestVideoUrl = "https://www.youtube.com/watch?v=Dz6wGePMQKM";
+// Changing this also drafts an announcement for subscribers.
+export const latestVideo = {
+  title: "The Antarctica Project — Chrono Reverie | Official Music Video",
+  url: "https://www.youtube.com/watch?v=Dz6wGePMQKM",
+};

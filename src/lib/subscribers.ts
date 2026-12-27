@@ -7,7 +7,7 @@ import { splitConcerts } from "@/lib/shows";
 import { buildWelcomeEmail } from "@/lib/welcome-email";
 
 // Id of the "Novedades" segment in Resend, the list Broadcasts are sent to.
-const NEWS_SEGMENT_ID = "1af77364-3558-47ed-893c-c0ce8f3eae04";
+export const NEWS_SEGMENT_ID = "1af77364-3558-47ed-893c-c0ce8f3eae04";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

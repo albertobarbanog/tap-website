@@ -24,7 +24,7 @@ import type { DictKey } from "@/lib/i18n";
 import { formatReleaseDate } from "@/lib/formatDate";
 import type { Release, Concert } from "@/lib/data";
 import {
-  latestVideoUrl,
+  latestVideo,
   youtubeUrl,
   spotifyPlaylistId,
   youtubePlaylistId,
@@ -77,7 +77,7 @@ export default function HomeContent({
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
             <a
-              href={latestVideoUrl}
+              href={latestVideo.url}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 border border-text px-7 py-3 text-xs tracking-wide-label text-text transition-colors hover:border-accent hover:text-accent"

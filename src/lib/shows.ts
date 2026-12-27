@@ -3,7 +3,7 @@ import { concerts, type Concert } from "@/lib/data";
 const TIME_ZONE = "America/Santiago";
 
 // en-CA formats dates as YYYY-MM-DD, directly comparable to Concert.date.
-function todayInChile(now: Date): string {
+export function todayInChile(now: Date = new Date()): string {
   return new Intl.DateTimeFormat("en-CA", {
     timeZone: TIME_ZONE,
     year: "numeric",
