@@ -18,6 +18,24 @@ export type Concert = {
 // Past shows stay here: pages split upcoming/past by date (see lib/shows.ts).
 export const concerts: Concert[] = [
   {
+    id: "epicentro-2026-08-01",
+    date: "2026-08-01",
+    time: "16:00",
+    title: "El día que el amor dejó de salvarnos",
+    city: "Santiago",
+    country: "Chile",
+    venue: "Epicentro",
+    lineup: [
+      "Gloomburst",
+      "No Todo Está Perdido",
+      "Unstable",
+      "Hamadryas",
+      "The Antarctica Project",
+    ],
+    status: "disponible",
+    image: "/images/shows/epicentro-2026-08-01.jpg",
+  },
+  {
     id: "espacio-del-angel-2025-05-10",
     date: "2025-05-10",
     time: "17:00",
