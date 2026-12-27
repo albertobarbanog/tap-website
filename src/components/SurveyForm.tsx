@@ -33,8 +33,9 @@ export default function SurveyForm() {
 
   // Steps 11 and 12 (open feedback + newsletter opt-in) are the
   // explicitly optional block; every other step needs an answer
-  // before the visitor can move on.
+  // before the visitor can move on. Opting in does require an email.
   const OPTIONAL_STEPS = [11, 12];
+  const needsEmail = step === 12 && wantsUpdates === "yes";
 
   function toggleSound(e: ChangeEvent<HTMLInputElement>) {
     const value = e.target.value;
@@ -75,6 +76,7 @@ export default function SurveyForm() {
       feedback: String(data.get("feedback") ?? ""),
       wantsUpdates: data.get("wantsUpdates") === "yes",
       email: String(data.get("email") ?? ""),
+      lang,
     };
 
     setStatus("sending");
@@ -95,8 +97,12 @@ export default function SurveyForm() {
   }
 
   function isStepAnswered(): boolean {
-    if (OPTIONAL_STEPS.includes(step)) return true;
     if (!formRef.current) return true;
+    if (needsEmail) {
+      const input = formRef.current.elements.namedItem("email");
+      return input instanceof HTMLInputElement && input.checkValidity();
+    }
+    if (OPTIONAL_STEPS.includes(step)) return true;
     const data = new FormData(formRef.current);
     switch (step) {
       case 0:
@@ -395,6 +401,9 @@ export default function SurveyForm() {
               <input
                 type="email"
                 name="email"
+                required
+                maxLength={254}
+                autoComplete="email"
                 placeholder={tr("Tu email", "Your email")}
                 className="mt-1 w-full max-w-sm border-b border-line bg-transparent py-2 text-sm text-text placeholder:text-text-faint focus:border-accent focus:outline-none"
               />
@@ -406,10 +415,15 @@ export default function SurveyForm() {
       {stepError && (
         <p className="flex items-center gap-2 text-sm text-accent">
           <AlertCircle size={16} className="shrink-0" />
-          {tr(
-            "Responde esta pregunta antes de continuar.",
-            "Please answer this question before continuing.",
-          )}
+          {needsEmail
+            ? tr(
+                "Escribe un email válido para recibir novedades.",
+                "Enter a valid email to get updates.",
+              )
+            : tr(
+                "Responde esta pregunta antes de continuar.",
+                "Please answer this question before continuing.",
+              )}
         </p>
       )}
 

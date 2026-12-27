@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { getDb } from "@/lib/db";
 import { bookingEmail, senderEmail } from "@/lib/data";
+import { addSubscriber, normalizeEmail } from "@/lib/subscribers";
 
 const ERA_LABELS: Record<string, string> = {
   origins: "Desde los inicios / Sencillo Reset (2012)",
@@ -93,6 +94,7 @@ export async function POST(request: Request) {
     feedback,
     wantsUpdates,
     email,
+    lang,
   } = body ?? {};
 
   const soundElementsArr = Array.isArray(soundElements) ? soundElements : [];
@@ -119,6 +121,15 @@ export async function POST(request: Request) {
       { error: "No se pudo guardar la respuesta." },
       { status: 500 },
     );
+  }
+
+  const subscriberEmail = wantsUpdates ? normalizeEmail(email) : null;
+  if (subscriberEmail) {
+    try {
+      await addSubscriber(subscriberEmail, lang === "en" ? "en" : "es");
+    } catch (err) {
+      console.error("Survey subscriber insert failed:", err);
+    }
   }
 
   const apiKey = process.env.RESEND_API_KEY;
