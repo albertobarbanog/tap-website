@@ -7,6 +7,7 @@ export const dict = {
   "nav.discography": { es: "Discografía", en: "Discography" },
   "nav.band": { es: "Banda", en: "Band" },
   "nav.contact": { es: "Contacto", en: "Contact" },
+  "nav.survey": { es: "Encuesta", en: "Survey" },
   "nav.history": { es: "Historia", en: "History" },
   "nav.members": { es: "Miembros", en: "Members" },
   "nav.openMenu": { es: "Abrir menú", en: "Open menu" },
@@ -62,8 +63,7 @@ export const dict = {
     en: "Biography, official photos, and press assets in a single file, ready for media and promoters.",
   },
   "home.pressCta": { es: "Descargar EPK (PDF)", en: "Download EPK (PDF)" },
-  "home.survey": { es: "Encuesta", en: "Survey" },
-  "home.surveyDesc": {
+  "encuesta.desc": {
     es: "Cinco minutos, un montón de ayuda: cuéntanos cómo nos escuchas y qué te gustaría ver de nosotros.",
     en: "Five minutes, a big help: tell us how you listen to us and what you'd like to see from us.",
   },
@@ -92,6 +92,31 @@ export const dict = {
     en: "History and members",
   },
 
+  "home.qlSurveyDesc": { es: "Danos tu opinión", en: "Tell us what you think" },
+
+  "subscribe.title": { es: "Novedades por email", en: "Email updates" },
+  "subscribe.desc": {
+    es: "Entérate por email de nuestros próximos shows y lanzamientos.",
+    en: "Hear about our upcoming shows and releases by email.",
+  },
+  "subscribe.email": { es: "Tu email", en: "Your email" },
+  "subscribe.cta": { es: "Suscribirme", en: "Subscribe" },
+  "subscribe.note": {
+    es: "Solo shows y lanzamientos. Para darte de baja, escríbenos.",
+    en: "Shows and releases only. To unsubscribe, just write to us.",
+  },
+  "subscribe.sent": {
+    es: "¡Listo! Ya estás en la lista.",
+    en: "Done! You're on the list.",
+  },
+  "subscribe.error": {
+    es: "No se pudo completar la suscripción. Intenta de nuevo o escríbenos a",
+    en: "We couldn't sign you up. Please try again or email us at",
+  },
+
+  "encuesta.eyebrow": { es: "Tu opinión", en: "Your opinion" },
+  "encuesta.title": { es: "ENCUESTA", en: "SURVEY" },
+
   "footer.tagline": {
     es: "Metalcore progresivo desde Santiago, Chile. Sitio oficial de la banda.",
     en: "Progressive metalcore from Santiago, Chile. Official band website.",
@@ -115,6 +140,7 @@ export const dict = {
     es: "Nuevas fechas se anuncian primero en nuestras redes sociales.",
     en: "New dates are announced first on our social media.",
   },
+  "conciertos.past": { es: "Shows anteriores", en: "Past shows" },
   "conciertos.buyTickets": { es: "Comprar entradas", en: "Buy tickets" },
 
   "discografia.eyebrow": { es: "Catálogo", en: "Catalog" },

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { platformIconMap } from "@/components/BrandIcons";
+import SubscribeForm from "@/components/SubscribeForm";
 import { useLanguage } from "@/context/LanguageContext";
 import {
   socialLinks,
@@ -19,6 +20,7 @@ export default function Footer() {
     { label: t("nav.history"), href: "/banda/historia" },
     { label: t("nav.members"), href: "/banda/miembros" },
     { label: t("nav.contact"), href: "/contacto" },
+    { label: t("nav.survey"), href: "/encuesta" },
   ];
 
   return (
@@ -106,6 +108,11 @@ export default function Footer() {
                 {bookingEmail}
               </a>
             </p>
+
+            <span className="mb-3 mt-8 block text-xs tracking-wide-label text-text-faint">
+              {t("subscribe.title")}
+            </span>
+            <SubscribeForm />
           </div>
         </div>
 

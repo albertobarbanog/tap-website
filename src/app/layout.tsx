@@ -4,6 +4,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import Providers from "@/components/Providers";
+import { siteUrl } from "@/lib/site";
 
 const jost = Jost({
   variable: "--font-jost",
@@ -23,7 +24,6 @@ const plexMono = IBM_Plex_Mono({
   weight: ["400", "500"],
 });
 
-const siteUrl = "https://www.theantarcticaproject.com";
 const description =
   "The Antarctica Project — sitio oficial de la banda de metalcore progresivo. Conciertos, discografía, historia e integrantes.";
 

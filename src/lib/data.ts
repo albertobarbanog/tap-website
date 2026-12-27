@@ -15,7 +15,32 @@ export type Concert = {
   image?: string;
 };
 
+// Past shows stay here: pages split upcoming/past by date (see lib/shows.ts).
 export const concerts: Concert[] = [
+  {
+    id: "club-ambar-2026-08-28",
+    date: "2026-08-28",
+    time: "20:00",
+    city: "Santiago",
+    country: "Chile",
+    venue: "Club Ámbar",
+    lineup: ["Without the Sun", "The Antarctica Project", "Minerva"],
+    status: "disponible",
+  },
+  {
+    id: "bandera-1001-2026-12-18",
+    date: "2026-12-18",
+    time: "17:00",
+    title: "The Antártica Project en Concepción",
+    city: "Concepción",
+    country: "Chile",
+    venue: "Bandera 1001",
+    description:
+      "Conce Core y Bandera 1001 presentan por primera vez en Concepción a The Antártica Project este 18 de Diciembre junto a los invitados locales: Sheut, Luxvanta y Unstable.",
+    status: "disponible",
+    ticketUrl: "https://portaldisc.com/evento/concecoreantarticabandera1001",
+    image: "/images/shows/concecore-concepcion-2026-12-18.jpg",
+  },
   {
     id: "sala-rbx-2027-01-16",
     date: "2027-01-16",

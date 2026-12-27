@@ -1,13 +1,16 @@
 "use client";
 
 import NextShow from "@/components/NextShow";
+import PastShows from "@/components/PastShows";
 import { useLanguage } from "@/context/LanguageContext";
 import type { Concert } from "@/lib/data";
 
 export default function ConciertosContent({
-  concerts,
+  upcoming,
+  past,
 }: {
-  concerts: Concert[];
+  upcoming: Concert[];
+  past: Concert[];
 }) {
   const { t } = useLanguage();
 
@@ -22,9 +25,9 @@ export default function ConciertosContent({
         </h1>
       </header>
 
-      {concerts.length > 0 ? (
+      {upcoming.length > 0 ? (
         <div className="flex flex-col gap-6">
-          {concerts.map((c) => (
+          {upcoming.map((c) => (
             <NextShow key={c.id} concert={c} />
           ))}
         </div>
@@ -37,6 +40,8 @@ export default function ConciertosContent({
       <p className="mt-12 text-center text-sm text-text-faint">
         {t("conciertos.footerNote")}
       </p>
+
+      {past.length > 0 && <PastShows concerts={past} />}
     </div>
   );
 }

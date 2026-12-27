@@ -7,6 +7,7 @@ import {
   ArrowRight,
   CalendarDays,
   ChevronDown,
+  ClipboardList,
   Disc3,
   Download,
   Play,
@@ -16,7 +17,7 @@ import AlbumCover from "@/components/AlbumCover";
 import NextShow from "@/components/NextShow";
 import FotoCarousel from "@/components/FotoCarousel";
 import HeroCarousel from "@/components/HeroCarousel";
-import SurveyForm from "@/components/SurveyForm";
+import SubscribeForm from "@/components/SubscribeForm";
 import { YoutubeIcon, PayPalIcon } from "@/components/BrandIcons";
 import { useLanguage } from "@/context/LanguageContext";
 import type { DictKey } from "@/lib/i18n";
@@ -94,7 +95,7 @@ export default function HomeContent({
         </div>
 
         <a
-          href="#proximos-shows"
+          href={nextShow ? "#proximos-shows" : "#ultimo-lanzamiento"}
           aria-label={t("home.nextSectionAria")}
           className="absolute bottom-6 left-1/2 z-10 hidden -translate-x-1/2 text-text-faint transition-colors hover:text-accent sm:block"
         >
@@ -127,7 +128,10 @@ export default function HomeContent({
         </section>
       )}
 
-      <section className="border-t border-line bg-bg">
+      <section
+        id="ultimo-lanzamiento"
+        className="scroll-mt-[61px] border-t border-line bg-bg md:scroll-mt-[110px]"
+      >
         <div className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
           <div className="mb-12 flex items-center gap-4">
             <span className="text-sm tracking-wider-label text-text-muted">
@@ -186,20 +190,22 @@ export default function HomeContent({
         </div>
       </section>
 
-      {bandaPhotos.length > 0 && (
-        <section className="border-t border-line bg-bg-elevated">
-          <div className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
-            <div className="mb-12 flex items-center gap-4">
-              <span className="text-sm tracking-wider-label text-text-muted">
-                {t("home.gallery")}
-              </span>
-              <div className="h-px flex-1 bg-line" />
-            </div>
-
-            <FotoCarousel photos={bandaPhotos} />
+      <section className="border-t border-line bg-bg-elevated">
+        <div className="mx-auto max-w-3xl px-6 py-20 sm:py-28">
+          <div className="mb-12 flex items-center gap-4">
+            <span className="text-sm tracking-wider-label text-text-muted">
+              {t("subscribe.title")}
+            </span>
+            <div className="h-px flex-1 bg-line" />
           </div>
-        </section>
-      )}
+
+          <p className="mb-8 max-w-lg text-sm text-text-muted">
+            {t("subscribe.desc")}
+          </p>
+
+          <SubscribeForm />
+        </div>
+      </section>
 
       <section className="border-t border-line bg-bg">
         <div className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
@@ -314,22 +320,20 @@ export default function HomeContent({
         </div>
       </section>
 
-      <section className="border-t border-line bg-bg-elevated">
-        <div className="mx-auto max-w-3xl px-6 py-20 sm:py-28">
-          <div className="mb-12 flex items-center gap-4">
-            <span className="text-sm tracking-wider-label text-text-muted">
-              {t("home.survey")}
-            </span>
-            <div className="h-px flex-1 bg-line" />
+      {bandaPhotos.length > 0 && (
+        <section className="border-t border-line bg-bg-elevated">
+          <div className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
+            <div className="mb-12 flex items-center gap-4">
+              <span className="text-sm tracking-wider-label text-text-muted">
+                {t("home.gallery")}
+              </span>
+              <div className="h-px flex-1 bg-line" />
+            </div>
+
+            <FotoCarousel photos={bandaPhotos} />
           </div>
-
-          <p className="mb-10 max-w-lg text-sm text-text-muted">
-            {t("home.surveyDesc")}
-          </p>
-
-          <SurveyForm />
-        </div>
-      </section>
+        </section>
+      )}
 
       <section className="border-t border-line bg-bg">
         <div className="mx-auto max-w-3xl px-6 py-20 sm:py-28">
@@ -365,7 +369,7 @@ export default function HomeContent({
             <div className="h-px flex-1 bg-line" />
           </div>
 
-          <div className="grid grid-cols-1 gap-px overflow-hidden border border-line bg-line sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
             <QuickLink
               href="/conciertos"
               icon={<CalendarDays size={22} />}
@@ -383,6 +387,12 @@ export default function HomeContent({
               icon={<Users size={22} />}
               label={t("home.qlBand")}
               desc={t("home.qlBandDesc")}
+            />
+            <QuickLink
+              href="/encuesta"
+              icon={<ClipboardList size={22} />}
+              label={t("nav.survey")}
+              desc={t("home.qlSurveyDesc")}
             />
           </div>
         </div>
