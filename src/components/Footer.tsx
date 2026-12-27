@@ -26,7 +26,7 @@ export default function Footer() {
   return (
     <footer className="relative z-10 border-t border-line bg-bg">
       <div className="mx-auto max-w-6xl px-6 py-16">
-        <div className="grid grid-cols-1 gap-12 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-3">
           <div>
             <span className="font-display text-sm tracking-wider-label text-text">
               THE ANTARCTICA PROJECT

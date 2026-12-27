@@ -128,6 +128,9 @@ export default function Header() {
             )}
           </div>
 
+          <NavLink href="/encuesta" current={pathname === "/encuesta"}>
+            {t("nav.survey")}
+          </NavLink>
           <NavLink href="/contacto" current={pathname === "/contacto"}>
             {t("nav.contact")}
           </NavLink>
@@ -199,6 +202,9 @@ export default function Header() {
               </div>
             )}
 
+            <MobileLink href="/encuesta" current={pathname === "/encuesta"}>
+              {t("nav.survey")}
+            </MobileLink>
             <MobileLink href="/contacto" current={pathname === "/contacto"}>
               {t("nav.contact")}
             </MobileLink>
