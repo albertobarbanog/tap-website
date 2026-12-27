@@ -17,20 +17,6 @@ export type Concert = {
 
 export const concerts: Concert[] = [
   {
-    id: "bandera-1001-2026-12-18",
-    date: "2026-12-18",
-    time: "17:00",
-    title: "The Antártica Project en Concepción",
-    city: "Concepción",
-    country: "Chile",
-    venue: "Bandera 1001",
-    description:
-      "Conce Core y Bandera 1001 presentan por primera vez en Concepción a The Antártica Project este 18 de Diciembre junto a los invitados locales: Sheut, Luxvanta y Unstable.",
-    status: "disponible",
-    ticketUrl: "https://portaldisc.com/evento/concecoreantarticabandera1001",
-    image: "/images/shows/concecore-concepcion-2026-12-18.jpg",
-  },
-  {
     id: "sala-rbx-2027-01-16",
     date: "2027-01-16",
     time: "19:30",
