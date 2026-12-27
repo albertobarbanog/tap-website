@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import DiscografiaContent from "@/components/DiscografiaContent";
 import JsonLd from "@/components/JsonLd";
-import { releases } from "@/lib/data";
+import { collaborations, releases } from "@/lib/data";
 import { releasesJsonLd } from "@/lib/structured-data";
 
 export const metadata: Metadata = {
@@ -13,7 +13,10 @@ export default function DiscografiaPage() {
   return (
     <>
       <JsonLd data={releasesJsonLd(releases)} />
-      <DiscografiaContent releases={releases} />
+      <DiscografiaContent
+        releases={releases}
+        collaborations={collaborations}
+      />
     </>
   );
 }

@@ -148,6 +148,8 @@ export const dict = {
   "discografia.albums": { es: "Álbumes", en: "Albums" },
   "discografia.eps": { es: "EPs", en: "EPs" },
   "discografia.singles": { es: "Sencillos", en: "Singles" },
+  "discografia.collaborations": { es: "Colaboraciones", en: "Collaborations" },
+  "discografia.fromAlbum": { es: "del álbum", en: "from the album" },
   "discografia.showTracklist": { es: "Ver tracklist", en: "Show tracklist" },
   "discografia.hideTracklist": {
     es: "Ocultar tracklist",

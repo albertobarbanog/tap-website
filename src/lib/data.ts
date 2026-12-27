@@ -428,6 +428,50 @@ export const releases: Release[] = [
   },
 ];
 
+// Songs released by other bands that feature us. Newest first.
+export type Collaboration = {
+  id: string;
+  title: string;
+  artist: string;
+  feat: string;
+  album?: string;
+  releaseDate: string; // ISO YYYY-MM-DD
+  youtubeId: string;
+  links: ReleaseLinks;
+};
+
+export const collaborations: Collaboration[] = [
+  {
+    id: "irreversible",
+    title: "Irreversible",
+    artist: "Don't Fall Back",
+    feat: "João Riveros",
+    releaseDate: "2026-07-29",
+    youtubeId: "awV5i0a4GI0",
+    links: {
+      spotify: "https://open.spotify.com/track/3okuNPlxRdCU9exSvb9igl",
+      appleMusic:
+        "https://music.apple.com/cl/album/irreversible/6795143218?i=6795143224",
+      tidal: "https://tidal.com/album/546386636",
+    },
+  },
+  {
+    id: "animal",
+    title: "Animal",
+    artist: "Eforos",
+    feat: "The Antarctica Project",
+    album: "Inmersión",
+    releaseDate: "2026-05-03",
+    youtubeId: "G08vJelDOFw",
+    links: {
+      spotify: "https://open.spotify.com/track/39gPWNweZ5ape2212NFmak",
+      appleMusic:
+        "https://music.apple.com/cl/album/animal-feat-the-antarctica-project/6779791148?i=6779791154",
+      tidal: "https://tidal.com/album/533125822",
+    },
+  },
+];
+
 export type Member = {
   id: string;
   name: string;

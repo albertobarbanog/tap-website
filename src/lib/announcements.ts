@@ -1,5 +1,11 @@
 import { Resend } from "resend";
-import { bookingEmail, latestVideo, releases, senderEmail } from "@/lib/data";
+import {
+  bookingEmail,
+  collaborations,
+  latestVideo,
+  releases,
+  senderEmail,
+} from "@/lib/data";
 import { getDb } from "@/lib/db";
 import { emailButton, emailCard, emailLayout } from "@/lib/email-layout";
 import { formatReleaseDate } from "@/lib/formatDate";
@@ -45,6 +51,16 @@ export function currentNews(now: Date = new Date()): NewsItem[] {
         title: r.title,
         cta: "Escuchar",
         url: r.bandcampUrl,
+      })),
+    ...collaborations
+      .filter((c) => c.releaseDate <= today)
+      .map((c) => ({
+        key: `collab:${c.id}`,
+        label: "Nueva colaboración",
+        title: `${c.title} (feat. ${c.feat})`,
+        details: c.album ? `${c.artist} · ${c.album}` : c.artist,
+        cta: "Escuchar",
+        url: `${siteUrl}/discografia#colaboraciones`,
       })),
     {
       key: `video:${latestVideo.url}`,
