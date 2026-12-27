@@ -180,8 +180,14 @@ export default function HomeContent({
                 ))}
               </ol>
               <Link
+                href={`/discografia/${latest.id}`}
+                className="mt-10 flex w-fit items-center gap-2 border border-text px-7 py-3 text-xs tracking-wide-label text-text transition-colors hover:border-accent hover:text-accent"
+              >
+                {t("release.view")} <ArrowRight size={14} />
+              </Link>
+              <Link
                 href="/discografia"
-                className="mt-10 inline-flex w-fit items-center gap-2 border-b border-accent-dim pb-1 text-xs tracking-wide-label text-accent transition-opacity hover:opacity-75"
+                className="mt-6 inline-flex w-fit items-center gap-2 border-b border-accent-dim pb-1 text-xs tracking-wide-label text-accent transition-opacity hover:opacity-75"
               >
                 {t("home.seeFullDiscography")} <ArrowRight size={14} />
               </Link>

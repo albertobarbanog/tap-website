@@ -85,7 +85,11 @@ export function releasesJsonLd(releases: Release[]) {
     albumReleaseType: `https://schema.org/${releaseType[r.type]}`,
     numTracks: r.tracklist.length,
     image: r.coverUrl && absolute(r.coverUrl),
-    url: r.bandcampUrl,
+    url: `${siteUrl}/discografia/${r.id}`,
+    // Skip fallback links, which point to the artist and not the release.
+    sameAs: [r.bandcampUrl, ...Object.values(r.links)].filter(
+      (href) => !href.includes("/artist/"),
+    ),
     byArtist: bandRef,
   }));
 }

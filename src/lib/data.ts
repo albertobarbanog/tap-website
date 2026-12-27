@@ -133,10 +133,7 @@ export const socialLinks: PlatformLink[] = [
 
 export const platformLinks: PlatformLink[] = [...streamingLinks, ...socialLinks];
 
-// Spotify / Apple Music / Tidal don't have confirmed per-release URLs,
-// so every release points to the same artist page on those platforms.
-// Bandcamp does have a dedicated URL per release (see bandcampUrl on
-// each entry below).
+// Fallback for the few releases without a known page on a platform.
 const artistLinks = {
   spotify: streamingLinks[0].href,
   appleMusic: streamingLinks[1].href,
@@ -175,20 +172,24 @@ export const releases: Release[] = [
     releaseDate: "2018-01-05",
     type: "Álbum",
     tracklist: [
-      "Arche (02:15)",
-      "Illuminate (04:12)",
-      "Hohenheim (04:45)",
-      "Timebreaker (04:02)",
-      "Transmute (05:10)",
-      "Okabe (04:38)",
-      "Asymmetric Equilibrium (04:20)",
-      "Adamant (03:55)",
-      "Kiseijū (04:18)",
+      "Arche (02:58)",
+      "Illuminate (04:39)",
+      "Hohenheim (04:25)",
+      "Timebreaker (04:33)",
+      "Transmute (04:19)",
+      "Okabe (04:58)",
+      "Asymmetric Equilibrium (03:07)",
+      "Adamant (04:05)",
+      "Kiseijū (04:38)",
     ],
     cover: { seed: 1, label: "TRANSMUTE" },
     coverUrl: "https://f4.bcbits.com/img/a1734802841_10.jpg",
     bandcampUrl: "https://theantarcticaproject.bandcamp.com/album/transmute",
-    links: artistLinks,
+    links: {
+      spotify: "https://open.spotify.com/album/4Yb16fv0KNtgMsx8rZsv7M",
+      appleMusic: "https://music.apple.com/cl/album/1486503449",
+      tidal: "https://tidal.com/album/121853463",
+    },
   },
   {
     id: "transmute-instrumental",
@@ -197,21 +198,25 @@ export const releases: Release[] = [
     releaseDate: "2019-01-05",
     type: "Álbum",
     tracklist: [
-      "Arche (Instrumental) (02:15)",
-      "Illuminate (Instrumental) (04:12)",
-      "Hohenheim (Instrumental) (04:45)",
-      "Timebreaker (Instrumental) (04:02)",
-      "Transmute (Instrumental) (05:10)",
-      "Okabe (Instrumental) (04:38)",
-      "Asymmetric Equilibrium (Instrumental) (04:20)",
-      "Adamant (Instrumental) (03:55)",
-      "Kiseijū (Instrumental) (04:18)",
+      "Arche (Instrumental) (02:58)",
+      "Illuminate (Instrumental) (04:39)",
+      "Hohenheim (Instrumental) (04:25)",
+      "Timebreaker (Instrumental) (04:33)",
+      "Transmute (Instrumental) (04:19)",
+      "Okabe (Instrumental) (04:58)",
+      "Asymmetric Equilibrium (Instrumental) (03:07)",
+      "Adamant (Instrumental) (04:05)",
+      "Kiseijū (Instrumental) (04:38)",
     ],
     cover: { seed: 2, label: "TRANSMUTE" },
     coverUrl: "https://f4.bcbits.com/img/a2976198030_10.jpg",
     bandcampUrl:
       "https://theantarcticaproject.bandcamp.com/album/transmute-instrumental",
-    links: artistLinks,
+    links: {
+      spotify: "https://open.spotify.com/album/7ba3oIrc71joMzLso1D3yN",
+      appleMusic: "https://music.apple.com/cl/album/1686823503",
+      tidal: "https://tidal.com/album/293705933",
+    },
   },
   {
     id: "chromatic-skies",
@@ -229,7 +234,11 @@ export const releases: Release[] = [
     coverUrl: "https://f4.bcbits.com/img/a0393496470_10.jpg",
     bandcampUrl:
       "https://theantarcticaproject.bandcamp.com/album/chromatic-skies",
-    links: artistLinks,
+    links: {
+      spotify: "https://open.spotify.com/album/1lL7g1ktZzHOWbqfRtdt9L",
+      appleMusic: "https://music.apple.com/cl/album/1747428861",
+      tidal: "https://tidal.com/album/364097601",
+    },
   },
   {
     id: "aim",
@@ -247,7 +256,11 @@ export const releases: Release[] = [
     cover: { seed: 4, label: "AIM" },
     coverUrl: "https://f4.bcbits.com/img/a2062986318_10.jpg",
     bandcampUrl: "https://theantarcticaproject.bandcamp.com/album/aim",
-    links: artistLinks,
+    links: {
+      spotify: "https://open.spotify.com/album/6uZ3pBg73X57Zp4Be8X3OP",
+      appleMusic: "https://music.apple.com/cl/album/1508939067",
+      tidal: "https://tidal.com/album/137947144",
+    },
   },
   {
     id: "aim-instrumental",
@@ -266,7 +279,11 @@ export const releases: Release[] = [
     coverUrl: "https://f4.bcbits.com/img/a1263728418_10.jpg",
     bandcampUrl:
       "https://theantarcticaproject.bandcamp.com/album/aim-instrumental-edition",
-    links: artistLinks,
+    links: {
+      spotify: "https://open.spotify.com/album/6uUv8gu7Xj182l9IYJlBMx",
+      appleMusic: "https://music.apple.com/cl/album/1562871386",
+      tidal: "https://tidal.com/album/180467726",
+    },
   },
   {
     id: "columbian-necktie-iktpq-cover",
@@ -275,13 +292,17 @@ export const releases: Release[] = [
     releaseDate: "2026-10-28",
     type: "Single",
     tracklist: [
-      "Your Shirt Would Look Better With A Columbian Necktie (IKTPQ Cover)",
+      "Your Shirt Would Look Better With A Columbian Necktie (IKTPQ Cover) (03:51)",
     ],
     cover: { seed: 13, label: "COLUMBIAN NECKTIE" },
     coverUrl: "/images/releases/columbian-necktie-iktpq-cover.jpg",
     bandcampUrl:
       "https://theantarcticaproject.bandcamp.com/track/your-shirt-would-look-better-with-a-columbian-necktie-iktpq-cover",
-    links: artistLinks,
+    links: {
+      spotify: "https://open.spotify.com/album/0InKtqOUDaYaTKh9BxoQk9",
+      appleMusic: "https://music.apple.com/cl/album/6826037530",
+      tidal: "https://tidal.com/album/572386958",
+    },
   },
   {
     id: "chrono-reverie",
@@ -294,7 +315,11 @@ export const releases: Release[] = [
     coverUrl: "https://f4.bcbits.com/img/a3567732241_10.jpg",
     bandcampUrl:
       "https://theantarcticaproject.bandcamp.com/track/chrono-reverie",
-    links: artistLinks,
+    links: {
+      spotify: "https://open.spotify.com/album/5idIz0YWBLYAcMZIGS7leQ",
+      appleMusic: "https://music.apple.com/cl/album/1886898486",
+      tidal: "https://tidal.com/album/508717299",
+    },
   },
   {
     id: "my-endless-journey",
@@ -302,12 +327,16 @@ export const releases: Release[] = [
     year: 2025,
     releaseDate: "2025-11-20",
     type: "Single",
-    tracklist: ["My Endless Journey (05:48)"],
+    tracklist: ["My Endless Journey (04:26)"],
     cover: { seed: 7, label: "MY ENDLESS JOURNEY" },
     coverUrl: "https://f4.bcbits.com/img/a1601793616_10.jpg",
     bandcampUrl:
       "https://theantarcticaproject.bandcamp.com/track/my-endless-journey",
-    links: artistLinks,
+    links: {
+      spotify: "https://open.spotify.com/album/7DotwfknL0UFLufl9HQg9T",
+      appleMusic: "https://music.apple.com/cl/album/1854261045",
+      tidal: "https://tidal.com/album/473947386",
+    },
   },
   {
     id: "owari",
@@ -323,7 +352,11 @@ export const releases: Release[] = [
     cover: { seed: 8, label: "OWARI" },
     coverUrl: "https://f4.bcbits.com/img/a3260950672_10.jpg",
     bandcampUrl: "https://theantarcticaproject.bandcamp.com/album/owari",
-    links: artistLinks,
+    links: {
+      spotify: "https://open.spotify.com/album/5AoE7ZxeOeBS8EHMf0xETv",
+      appleMusic: "https://music.apple.com/cl/album/1677821733",
+      tidal: "https://tidal.com/album/282447186",
+    },
   },
   {
     id: "faceshifters",
@@ -336,7 +369,11 @@ export const releases: Release[] = [
     coverUrl: "https://f4.bcbits.com/img/a4045472061_10.jpg",
     bandcampUrl:
       "https://theantarcticaproject.bandcamp.com/track/faceshifters",
-    links: artistLinks,
+    links: {
+      spotify: "https://open.spotify.com/album/5jIaLEktCtHT4SyejL1eCQ",
+      appleMusic: "https://music.apple.com/cl/album/1569880655",
+      tidal: "https://tidal.com/album/185847115",
+    },
   },
   {
     id: "ominous-valley-instrumental-single",
@@ -344,12 +381,16 @@ export const releases: Release[] = [
     year: 2019,
     releaseDate: "2019-06-09",
     type: "Single",
-    tracklist: ["Ominous Valley (Instrumental) (04:15)"],
+    tracklist: ["Ominous Valley (Instrumental) (04:42)"],
     cover: { seed: 12, label: "OMINOUS VALLEY" },
     coverUrl: "https://f4.bcbits.com/img/a2982072274_10.jpg",
     bandcampUrl:
       "https://theantarcticaproject.bandcamp.com/track/ominous-valley-instrumental",
-    links: artistLinks,
+    links: {
+      spotify: artistLinks.spotify,
+      appleMusic: "https://music.apple.com/cl/album/1686827773",
+      tidal: "https://tidal.com/album/293710410",
+    },
   },
   {
     id: "ominous-valley-single",
@@ -357,12 +398,16 @@ export const releases: Release[] = [
     year: 2018,
     releaseDate: "2018-12-16",
     type: "Single",
-    tracklist: ["Ominous Valley (04:15)"],
+    tracklist: ["Ominous Valley (04:42)"],
     cover: { seed: 11, label: "OMINOUS VALLEY" },
     coverUrl: "https://f4.bcbits.com/img/a2136816651_10.jpg",
     bandcampUrl:
       "https://theantarcticaproject.bandcamp.com/track/ominous-valley",
-    links: artistLinks,
+    links: {
+      spotify: "https://open.spotify.com/album/3fJ2E7LOfSFpIb4hdYgyGO",
+      appleMusic: "https://music.apple.com/cl/album/1686823433",
+      tidal: artistLinks.tidal,
+    },
   },
   {
     id: "timebreaker",
@@ -370,12 +415,16 @@ export const releases: Release[] = [
     year: 2017,
     releaseDate: "2017-06-22",
     type: "Single",
-    tracklist: ["Timebreaker (04:02)"],
+    tracklist: ["Timebreaker (04:05)"],
     cover: { seed: 10, label: "TIMEBREAKER" },
     coverUrl: "https://f4.bcbits.com/img/a3990258527_10.jpg",
     bandcampUrl:
       "https://theantarcticaproject.bandcamp.com/track/timebreaker",
-    links: artistLinks,
+    links: {
+      spotify: artistLinks.spotify,
+      appleMusic: "https://music.apple.com/cl/album/1562603396",
+      tidal: artistLinks.tidal,
+    },
   },
 ];
 

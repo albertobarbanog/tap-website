@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ChevronDown, ExternalLink } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ChevronDown, ExternalLink } from "lucide-react";
 import AlbumCover from "@/components/AlbumCover";
 import StreamLinksRow from "@/components/StreamLinks";
 import { useLanguage } from "@/context/LanguageContext";
@@ -17,11 +18,9 @@ export default function ReleaseCard({ release }: { release: Release }) {
 
   return (
     <article className="flex flex-col">
-      <a
-        href={release.bandcampUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`${release.title} — Bandcamp`}
+      <Link
+        href={`/discografia/${release.id}`}
+        aria-label={release.title}
         className="group relative block aspect-square w-full overflow-hidden bg-bg-elevated"
       >
         {release.coverUrl ? (
@@ -42,15 +41,20 @@ export default function ReleaseCard({ release }: { release: Release }) {
         )}
         <div className="absolute inset-0 flex items-center justify-center bg-black/0 opacity-0 transition-all duration-300 group-hover:bg-black/60 group-hover:opacity-100">
           <span className="flex items-center gap-2 text-xs tracking-wide-label text-text">
-            {t("discografia.viewOnBandcamp")} <ExternalLink size={13} />
+            {t("release.view")} <ArrowRight size={13} />
           </span>
         </div>
-      </a>
+      </Link>
 
       <div className="mt-6 flex items-start justify-between gap-4">
         <div>
           <h3 className="font-display text-xl tracking-wide-label text-text sm:text-2xl">
-            {release.title}
+            <Link
+              href={`/discografia/${release.id}`}
+              className="transition-colors hover:text-accent"
+            >
+              {release.title}
+            </Link>
             {release.feat && (
               <span className="text-text-muted">
                 {" "}
@@ -65,6 +69,12 @@ export default function ReleaseCard({ release }: { release: Release }) {
               : ""}{" "}
             · {formatReleaseDate(release.releaseDate, lang)}
           </span>
+          <Link
+            href={`/discografia/${release.id}`}
+            className="mt-2 flex w-fit items-center gap-1.5 text-xs tracking-wide-label text-accent transition-opacity hover:opacity-75"
+          >
+            {t("release.view")} <ArrowRight size={12} />
+          </Link>
           <a
             href={release.bandcampUrl}
             target="_blank"
