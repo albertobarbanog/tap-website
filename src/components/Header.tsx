@@ -17,6 +17,7 @@ export default function Header() {
   const bandaLinks = [
     { label: t("nav.history"), href: "/banda/historia" },
     { label: t("nav.members"), href: "/banda/miembros" },
+    { label: t("nav.press"), href: "/prensa" },
   ];
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileBandaOpen, setMobileBandaOpen] = useState(false);
@@ -40,7 +41,7 @@ export default function Header() {
     return () => document.removeEventListener("click", onClick);
   }, []);
 
-  const isBandaActive = pathname?.startsWith("/banda");
+  const isBandaActive = bandaLinks.some((l) => l.href === pathname);
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 border-b border-line bg-bg">
