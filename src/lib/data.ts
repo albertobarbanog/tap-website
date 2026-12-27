@@ -26,6 +26,7 @@ export const concerts: Concert[] = [
     venue: "Club Ámbar",
     lineup: ["Without the Sun", "The Antarctica Project", "Minerva"],
     status: "disponible",
+    image: "/images/shows/club-ambar-2026-08-28.jpg",
   },
   {
     id: "bandera-1001-2026-12-18",

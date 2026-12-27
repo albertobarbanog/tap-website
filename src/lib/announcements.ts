@@ -50,7 +50,7 @@ export function currentNews(now: Date = new Date()): NewsItem[] {
         label: "Nueva música",
         title: r.title,
         cta: "Escuchar",
-        url: r.bandcampUrl,
+        url: `${siteUrl}/discografia/${r.id}`,
       })),
     ...collaborations
       .filter((c) => c.releaseDate <= today)
