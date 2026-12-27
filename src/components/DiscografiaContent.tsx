@@ -28,7 +28,7 @@ export default function DiscografiaContent({
         <span className="text-sm tracking-wider-label text-text-muted">
           {t("discografia.eyebrow")}
         </span>
-        <h1 className="font-display mt-4 text-4xl tracking-wide-label text-text sm:text-5xl">
+        <h1 className="font-display mt-4 text-3xl tracking-wide-label text-text sm:text-5xl">
           {t("discografia.title")}
         </h1>
       </header>

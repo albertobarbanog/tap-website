@@ -32,6 +32,7 @@ const copy = {
 
 export function buildWelcomeEmail(lang: Lang, show: Concert | undefined) {
   const c = copy[lang];
+  const homeUrl = siteUrl + (lang === "en" ? "/en" : "");
   const links = [
     { label: "Spotify", href: streamingLinks[0].href },
     { label: "YouTube", href: youtubeUrl },
@@ -60,7 +61,7 @@ export function buildWelcomeEmail(lang: Lang, show: Concert | undefined) {
         .filter(Boolean)
         .join("\n"),
     `${c.listen}:\n${links.map((l) => `${l.label}: ${l.href}`).join("\n")}`,
-    `${c.signoff}\nThe Antarctica Project\n${siteUrl}`,
+    `${c.signoff}\nThe Antarctica Project\n${homeUrl}`,
     c.unsubscribe,
   ]
     .filter(Boolean)
@@ -83,7 +84,7 @@ export function buildWelcomeEmail(lang: Lang, show: Concert | undefined) {
       : [],
     closing: [
       `${c.listen}: ${links.map((l) => `<a href="${escapeHtml(l.href)}" style="color:#a9cfe0">${l.label}</a>`).join(" · ")}`,
-      `${escapeHtml(c.signoff)}<br><a href="${siteUrl}" style="color:#f4f4f2;text-decoration:none">The Antarctica Project</a>`,
+      `${escapeHtml(c.signoff)}<br><a href="${homeUrl}" style="color:#f4f4f2;text-decoration:none">The Antarctica Project</a>`,
     ],
     footer: escapeHtml(c.unsubscribe),
   });

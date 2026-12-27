@@ -5,6 +5,8 @@ import {
   type Release,
   type TicketStatus,
 } from "@/lib/data";
+import type { Lang } from "@/lib/i18n";
+import { localePath } from "@/lib/locale";
 import { concertStartDate } from "@/lib/shows";
 import { siteUrl } from "@/lib/site";
 
@@ -41,7 +43,7 @@ export function bandJsonLd() {
   };
 }
 
-export function concertsJsonLd(concerts: Concert[]) {
+export function concertsJsonLd(concerts: Concert[], lang: Lang) {
   return concerts.map((c) => ({
     "@context": "https://schema.org",
     "@type": "MusicEvent",
@@ -51,7 +53,7 @@ export function concertsJsonLd(concerts: Concert[]) {
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     image: c.image && [absolute(c.image)],
-    url: `${siteUrl}/conciertos`,
+    url: absolute(localePath("/conciertos", lang)),
     location: {
       "@type": "MusicVenue",
       name: c.venue,
@@ -70,7 +72,7 @@ export function concertsJsonLd(concerts: Concert[]) {
   }));
 }
 
-export function releasesJsonLd(releases: Release[]) {
+export function releasesJsonLd(releases: Release[], lang: Lang) {
   const releaseType = {
     Álbum: "AlbumRelease",
     EP: "EPRelease",
@@ -85,7 +87,7 @@ export function releasesJsonLd(releases: Release[]) {
     albumReleaseType: `https://schema.org/${releaseType[r.type]}`,
     numTracks: r.tracklist.length,
     image: r.coverUrl && absolute(r.coverUrl),
-    url: `${siteUrl}/discografia/${r.id}`,
+    url: absolute(localePath(`/discografia/${r.id}`, lang)),
     // Skip fallback links, which point to the artist and not the release.
     sameAs: [r.bandcampUrl, ...Object.values(r.links)].filter(
       (href) => !href.includes("/artist/"),

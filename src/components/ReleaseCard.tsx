@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/LocalLink";
 import { ArrowRight, ChevronDown, ExternalLink } from "lucide-react";
 import AlbumCover from "@/components/AlbumCover";
 import StreamLinksRow from "@/components/StreamLinks";

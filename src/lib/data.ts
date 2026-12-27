@@ -18,6 +18,71 @@ export type Concert = {
 // Past shows stay here: pages split upcoming/past by date (see lib/shows.ts).
 export const concerts: Concert[] = [
   {
+    id: "espacio-del-angel-2025-05-10",
+    date: "2025-05-10",
+    time: "17:00",
+    title: "Fragments + The Antarctica Project",
+    city: "Santiago",
+    country: "Chile",
+    venue: "Espacio del Ángel",
+    lineup: ["Fragments", "The Antarctica Project", "Hanabi", "Hamadryas"],
+    status: "disponible",
+    image: "/images/shows/espacio-del-angel-2025-05-10.jpg",
+  },
+  {
+    id: "teatro-cousino-2025-11-09",
+    date: "2025-11-09",
+    time: "15:00",
+    title: "Welcome to Born in the End",
+    city: "Santiago",
+    country: "Chile",
+    venue: "Teatro Cousiño",
+    lineup: [
+      "We Are The Monster",
+      "Hanabi",
+      "The Antarctica Project",
+      "Misantry",
+    ],
+    status: "disponible",
+    image: "/images/shows/teatro-cousino-2025-11-09.jpg",
+  },
+  {
+    id: "crea-rock-2026-05-31",
+    date: "2026-05-31",
+    time: "17:00",
+    title: "Modern Metal Sessions XIII",
+    city: "Santiago",
+    country: "Chile",
+    venue: "Salas Crea Rock",
+    lineup: [
+      "Skalyvan",
+      "Diametral",
+      "The Antarctica Project",
+      "Aurapolaris",
+      "Los Puentes del Maule",
+    ],
+    status: "disponible",
+    image: "/images/shows/crea-rock-2026-05-31.jpg",
+  },
+  {
+    id: "espacio-cousino-2026-07-11",
+    date: "2026-07-11",
+    time: "19:00",
+    title: "Made of Chaos Festival III",
+    city: "Santiago",
+    country: "Chile",
+    venue: "Espacio Cousiño",
+    lineup: [
+      "Defragment",
+      "The Antarctica Project",
+      "Hollow Humanity",
+      "Sikario",
+      "Impacto Siniestro",
+    ],
+    status: "disponible",
+    image: "/images/shows/espacio-cousino-2026-07-11.jpg",
+  },
+  {
     id: "club-ambar-2026-08-28",
     date: "2026-08-28",
     time: "20:00",
@@ -524,8 +589,11 @@ export const bookingEmail = "theantarcticaprojectinfo@gmail.com";
 export const senderEmail =
   "The Antarctica Project <hola@novedades.theantarcticaproject.com>";
 
-export const merchUrl =
-  "https://www.merchprojectcl.cl/catalogo/the-antarctica-project";
+// Shown to press and promoters.
+export const liveVideo = {
+  title: "The Antarctica Project - Live at Epicentro",
+  url: "https://www.youtube.com/watch?v=P7E5Yb9GJ0g",
+};
 
 // Changing this also drafts an announcement for subscribers.
 export const latestVideo = {

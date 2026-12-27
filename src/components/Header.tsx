@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/LocalLink";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -9,9 +9,10 @@ import { platformIconMap } from "@/components/BrandIcons";
 import LanguageToggle from "@/components/LanguageToggle";
 import { useLanguage } from "@/context/LanguageContext";
 import { platformLinks } from "@/lib/data";
+import { stripLocale } from "@/lib/locale";
 
 export default function Header() {
-  const pathname = usePathname();
+  const pathname = stripLocale(usePathname());
   const { t } = useLanguage();
   const bandaLinks = [
     { label: t("nav.history"), href: "/banda/historia" },
@@ -77,7 +78,7 @@ export default function Header() {
           </div>
         </div>
 
-        <nav className="relative hidden w-full items-center justify-center gap-8 border-t border-line py-3.5 text-xs tracking-wide-label text-text-muted md:flex">
+        <nav className="relative hidden w-full items-center justify-center gap-6 border-t border-line py-3.5 lg:gap-8 xl:gap-6 2xl:gap-8 text-xs tracking-wide-label text-text-muted md:flex">
           <NavLink href="/" current={pathname === "/"}>
             {t("nav.home")}
           </NavLink>
@@ -86,6 +87,9 @@ export default function Header() {
           </NavLink>
           <NavLink href="/discografia" current={pathname === "/discografia"}>
             {t("nav.discography")}
+          </NavLink>
+          <NavLink href="/merch" current={pathname === "/merch"}>
+            {t("nav.merch")}
           </NavLink>
 
           <div
@@ -172,6 +176,9 @@ export default function Header() {
               current={pathname === "/discografia"}
             >
               {t("nav.discography")}
+            </MobileLink>
+            <MobileLink href="/merch" current={pathname === "/merch"}>
+              {t("nav.merch")}
             </MobileLink>
 
             <button

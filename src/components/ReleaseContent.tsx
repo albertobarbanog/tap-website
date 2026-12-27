@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/LocalLink";
 import type { ReactNode } from "react";
 import { ArrowLeft, ChevronDown } from "lucide-react";
 import AlbumCover from "@/components/AlbumCover";

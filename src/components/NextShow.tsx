@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { Clock, MapPin, Ticket } from "lucide-react";
+import { CalendarPlus, Clock, MapPin, Ticket } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { googleCalendarUrl, icsPath } from "@/lib/calendar";
 import type { Concert } from "@/lib/data";
 
 function formatDate(iso: string, locale: string) {
@@ -97,6 +98,27 @@ export default function NextShow({ concert }: { concert: Concert }) {
               <Ticket size={14} /> {t("conciertos.buyTickets")}
             </a>
           )}
+
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-text-muted">
+            <span className="flex items-center gap-2">
+              <CalendarPlus size={14} className="text-text-faint" />
+              {t("calendar.add")}:
+            </span>
+            <a
+              href={googleCalendarUrl(concert)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-accent transition-opacity hover:opacity-75"
+            >
+              Google
+            </a>
+            <a
+              href={icsPath(concert)}
+              className="text-accent transition-opacity hover:opacity-75"
+            >
+              Apple / Outlook
+            </a>
+          </div>
         </div>
 
         {concert.image && (

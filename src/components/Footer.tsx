@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import Link from "@/components/LocalLink";
 import { platformIconMap } from "@/components/BrandIcons";
 import SubscribeForm from "@/components/SubscribeForm";
 import { useLanguage } from "@/context/LanguageContext";
@@ -17,8 +17,10 @@ export default function Footer() {
     { label: t("nav.home"), href: "/" },
     { label: t("nav.shows"), href: "/conciertos" },
     { label: t("nav.discography"), href: "/discografia" },
+    { label: t("nav.merch"), href: "/merch" },
     { label: t("nav.history"), href: "/banda/historia" },
     { label: t("nav.members"), href: "/banda/miembros" },
+    { label: t("nav.press"), href: "/prensa" },
     { label: t("nav.contact"), href: "/contacto" },
     { label: t("nav.survey"), href: "/encuesta" },
   ];

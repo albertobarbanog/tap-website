@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/LocalLink";
 import type { ReactNode } from "react";
 import {
   ArrowRight,
@@ -9,7 +9,7 @@ import {
   ChevronDown,
   ClipboardList,
   Disc3,
-  Download,
+  Newspaper,
   Play,
   Users,
 } from "lucide-react";
@@ -28,7 +28,6 @@ import {
   youtubeUrl,
   spotifyPlaylistId,
   youtubePlaylistId,
-  epkUrl,
   paypalUrl,
 } from "@/lib/data";
 
@@ -300,19 +299,18 @@ export default function HomeContent({
             <div className="h-px flex-1 bg-line" />
           </div>
 
-          <a
-            href={epkUrl}
-            download
+          <Link
+            href="/prensa"
             className="group flex flex-col items-start justify-between gap-8 border border-line bg-bg-elevated p-10 transition-colors hover:border-accent sm:flex-row sm:items-center"
           >
             <div className="flex items-center gap-5">
-              <Download
+              <Newspaper
                 size={30}
                 className="text-text-muted transition-colors group-hover:text-accent"
               />
               <div>
                 <span className="font-display block text-xl font-semibold tracking-wide-label text-text">
-                  EPK
+                  {t("nav.press")}
                 </span>
                 <span className="mt-1 block max-w-md text-sm text-text-muted">
                   {t("home.pressDesc")}
@@ -322,7 +320,7 @@ export default function HomeContent({
             <span className="flex shrink-0 items-center gap-2 text-xs tracking-wide-label text-accent">
               {t("home.pressCta")} <ArrowRight size={14} />
             </span>
-          </a>
+          </Link>
         </div>
       </section>
 
