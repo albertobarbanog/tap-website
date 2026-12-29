@@ -17,6 +17,7 @@ export default function Header() {
   const bandaLinks = [
     { label: t("nav.history"), href: "/banda/historia" },
     { label: t("nav.members"), href: "/banda/miembros" },
+    { label: t("nav.gallery"), href: "/banda/galeria" },
     { label: t("nav.press"), href: "/prensa" },
   ];
   const [mobileOpen, setMobileOpen] = useState(false);

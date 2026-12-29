@@ -22,12 +22,12 @@ export default function NextShow({ concert }: { concert: Concert }) {
   );
 
   return (
-    <div className="border border-line bg-bg-elevated">
+    <div className="@container border border-line bg-bg-elevated">
       <div
         className={`grid grid-cols-1 ${
           concert.image
-            ? "sm:grid-cols-[160px_1fr_200px]"
-            : "sm:grid-cols-[160px_1fr]"
+            ? "sm:grid-cols-[160px_1fr_200px] @4xl:grid-cols-[220px_1fr_320px]"
+            : "sm:grid-cols-[160px_1fr] @4xl:grid-cols-[220px_1fr]"
         }`}
       >
         <div className="flex flex-row items-center justify-center gap-2 border-b border-line px-6 py-8 sm:flex-col sm:gap-1 sm:border-b-0 sm:border-r sm:py-10">
@@ -42,7 +42,7 @@ export default function NextShow({ concert }: { concert: Concert }) {
           </div>
         </div>
 
-        <div className="flex flex-col justify-center gap-6 px-8 py-10">
+        <div className="flex flex-col justify-center gap-6 px-8 py-10 @4xl:px-12">
           {concert.title && (
             <span className="font-display text-xl font-semibold tracking-wide-label text-text sm:text-2xl">
               {concert.title}
@@ -126,14 +126,14 @@ export default function NextShow({ concert }: { concert: Concert }) {
             href={concert.image}
             target="_blank"
             rel="noopener noreferrer"
-            className="mx-auto mb-8 block w-44 shrink-0 self-center overflow-hidden border border-line transition-colors hover:border-accent sm:m-0 sm:mr-8 sm:w-auto"
+            className="mx-auto mb-8 block w-44 shrink-0 self-center overflow-hidden border border-line transition-colors hover:border-accent sm:m-0 sm:mr-8 sm:w-auto @4xl:my-8"
           >
             <Image
               src={concert.image}
               alt={concert.title ?? concert.venue}
               width={1000}
               height={1250}
-              sizes="200px"
+              sizes="(min-width: 1024px) 290px, 200px"
               className="h-auto w-full"
             />
           </a>

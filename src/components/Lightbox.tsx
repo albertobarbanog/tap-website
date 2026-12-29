@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useCallback } from "react";
+import { useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
@@ -17,6 +17,7 @@ export default function Lightbox({
   onNavigate: (index: number) => void;
 }) {
   const { t } = useLanguage();
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
 
   const goPrev = useCallback(
     () => onNavigate((index - 1 + photos.length) % photos.length),
@@ -47,6 +48,21 @@ export default function Lightbox({
       role="dialog"
       aria-modal="true"
       onClick={onClose}
+      onTouchStart={(e) => {
+        const touch = e.touches[0];
+        touchStart.current =
+          e.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null;
+      }}
+      onTouchEnd={(e) => {
+        const start = touchStart.current;
+        touchStart.current = null;
+        if (!start) return;
+        const dx = e.changedTouches[0].clientX - start.x;
+        const dy = e.changedTouches[0].clientY - start.y;
+        if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy)) return;
+        if (dx < 0) goNext();
+        else goPrev();
+      }}
     >
       <button
         type="button"

@@ -20,6 +20,7 @@ export default function Footer() {
     { label: t("nav.merch"), href: "/merch" },
     { label: t("nav.history"), href: "/banda/historia" },
     { label: t("nav.members"), href: "/banda/miembros" },
+    { label: t("nav.gallery"), href: "/banda/galeria" },
     { label: t("nav.press"), href: "/prensa" },
     { label: t("nav.contact"), href: "/contacto" },
     { label: t("nav.survey"), href: "/encuesta" },

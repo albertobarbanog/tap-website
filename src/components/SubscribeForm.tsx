@@ -7,7 +7,11 @@ import { bookingEmail } from "@/lib/data";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
-export default function SubscribeForm() {
+export default function SubscribeForm({
+  prominent = false,
+}: {
+  prominent?: boolean;
+}) {
   const [status, setStatus] = useState<Status>("idle");
   const { t, lang } = useLanguage();
 
@@ -42,8 +46,10 @@ export default function SubscribeForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="w-full max-w-md">
-      <div className="flex items-end gap-4">
+    <form onSubmit={handleSubmit} className={prominent ? "w-full" : "w-full max-w-md"}>
+      <div
+        className={prominent ? "flex flex-col gap-3" : "flex items-end gap-4"}
+      >
         <input
           type="email"
           name="email"
@@ -52,12 +58,20 @@ export default function SubscribeForm() {
           autoComplete="email"
           aria-label={t("subscribe.email")}
           placeholder={t("subscribe.email")}
-          className="min-w-0 flex-1 border-b border-line bg-transparent py-2 text-base text-text placeholder:text-text-faint focus:border-accent focus:outline-none"
+          className={`text-base text-text focus:border-accent focus:outline-none ${
+            prominent
+              ? "w-full border border-line-strong bg-bg px-4 py-3 placeholder:text-text-muted"
+              : "min-w-0 flex-1 border-b border-line bg-transparent py-2 placeholder:text-text-faint"
+          }`}
         />
         <button
           type="submit"
           disabled={status === "sending"}
-          className="flex shrink-0 items-center gap-2 border border-text px-5 py-3 text-xs tracking-wide-label text-text transition-colors hover:border-accent hover:text-accent disabled:opacity-50"
+          className={`flex items-center gap-2 border text-xs tracking-wide-label transition-colors disabled:opacity-50 ${
+            prominent
+              ? "w-full justify-center border-accent bg-accent px-7 py-4 font-semibold text-black hover:border-text hover:bg-text"
+              : "shrink-0 border-text px-5 py-3 text-text hover:border-accent hover:text-accent"
+          }`}
         >
           {t("subscribe.cta")} <ArrowRight size={14} />
         </button>
@@ -70,7 +84,11 @@ export default function SubscribeForm() {
         aria-hidden="true"
         className="hidden"
       />
-      <p className="mt-3 text-xs text-text-faint">{t("subscribe.note")}</p>
+      <p
+        className={`mt-3 text-xs ${prominent ? "text-text-muted" : "text-text-faint"}`}
+      >
+        {t("subscribe.note")}
+      </p>
       {status === "error" && (
         <p role="alert" className="mt-3 text-sm text-text-muted">
           {t("subscribe.error")}{" "}

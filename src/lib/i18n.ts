@@ -11,6 +11,7 @@ export const dict = {
   "nav.survey": { es: "Encuesta", en: "Survey" },
   "nav.history": { es: "Historia", en: "History" },
   "nav.members": { es: "Miembros", en: "Members" },
+  "nav.gallery": { es: "Galería", en: "Gallery" },
   "nav.openMenu": { es: "Abrir menú", en: "Open menu" },
   "nav.closeMenu": { es: "Cerrar menú", en: "Close menu" },
   "nav.homeAria": {
@@ -31,6 +32,7 @@ export const dict = {
     en: "Progressive metalcore from Santiago, Chile. Pristine sounds, atmospheric density, and constant evolution.",
   },
   "home.watchVideo": { es: "Ver último video", en: "Watch latest video" },
+  "home.tickets": { es: "Entradas", en: "Tickets" },
   "home.upcomingShows": { es: "Próximos shows", en: "Upcoming shows" },
   "home.nextShow": { es: "Próximo show", en: "Next show" },
   "home.seeAllDates": { es: "Ver todas las fechas", en: "See all dates" },
@@ -44,11 +46,18 @@ export const dict = {
     en: "See full discography",
   },
   "home.gallery": { es: "Galería", en: "Gallery" },
-  "home.videos": { es: "Videos", en: "Videos" },
-  "home.videosDesc": {
-    es: "Suscríbete y mira nuestros videoclips y contenido en vivo.",
-    en: "Subscribe and watch our music videos and live content.",
+  "home.galleryCta": { es: "Ver galería completa", en: "See full gallery" },
+  "home.qlGalleryDesc": {
+    es: "En vivo, ensayos y más",
+    en: "Live, rehearsals and more",
   },
+  "galeria.title": { es: "GALERÍA", en: "GALLERY" },
+  "galeria.desc": {
+    es: "En vivo, en la sala de ensayo y en la calle.",
+    en: "Live, in the rehearsal room and on the street.",
+  },
+  "galeria.open": { es: "Ampliar foto", en: "Enlarge photo" },
+  "home.videos": { es: "Videos", en: "Videos" },
   "home.videosCta": {
     es: "Ver canal de YouTube",
     en: "Visit YouTube channel",
@@ -58,17 +67,23 @@ export const dict = {
     es: "Nuestra playlist en Spotify.",
     en: "Our playlist on Spotify.",
   },
-  "home.press": { es: "Prensa", en: "Press" },
   "home.pressDesc": {
-    es: "Biografía, fotos oficiales, logos, videos y EPK para medios y productoras.",
-    en: "Biography, official photos, logos, videos and EPK for media and promoters.",
+    es: "Material para medios",
+    en: "Media kit",
   },
-  "home.pressCta": { es: "Ver material", en: "See press kit" },
   "encuesta.desc": {
     es: "Cinco minutos, un montón de ayuda: cuéntanos cómo nos escuchas y qué te gustaría ver de nosotros.",
     en: "Five minutes, a big help: tell us how you listen to us and what you'd like to see from us.",
   },
   "home.support": { es: "Apoya el Proyecto", en: "Support the Project" },
+  "home.supportHeadline": {
+    es: "Ayúdanos a hacer más música",
+    en: "Help us make more music",
+  },
+  "home.subscribeHeadline": {
+    es: "No te pierdas ningún show ni lanzamiento",
+    en: "Never miss a show or a release",
+  },
   "home.supportDesc": {
     es: "Si disfrutas de nuestra música y quieres apoyar de forma independiente la producción de nuevos lanzamientos y giras, puedes hacer una aportación directa aquí.",
     en: "If you enjoy our music and want to independently support the production of new releases and tours, you can make a direct contribution here.",

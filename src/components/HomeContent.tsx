@@ -9,6 +9,8 @@ import {
   ChevronDown,
   ClipboardList,
   Disc3,
+  Images,
+  Mail,
   Newspaper,
   Play,
   Users,
@@ -18,7 +20,7 @@ import NextShow from "@/components/NextShow";
 import FotoCarousel from "@/components/FotoCarousel";
 import HeroCarousel from "@/components/HeroCarousel";
 import SubscribeForm from "@/components/SubscribeForm";
-import { YoutubeIcon, PayPalIcon } from "@/components/BrandIcons";
+import { PayPalIcon } from "@/components/BrandIcons";
 import { useLanguage } from "@/context/LanguageContext";
 import type { DictKey } from "@/lib/i18n";
 import { formatReleaseDate } from "@/lib/formatDate";
@@ -74,7 +76,9 @@ export default function HomeContent({
             {t("home.tagline")}
           </p>
 
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+          {nextShow && <HeroShow show={nextShow} />}
+
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4 sm:mt-10">
             <a
               href={latestVideo.url}
               target="_blank"
@@ -84,12 +88,14 @@ export default function HomeContent({
               <Play size={13} className="fill-current" />
               {t("home.watchVideo")}
             </a>
-            <Link
-              href="/conciertos"
-              className="px-7 py-3 text-xs tracking-wide-label text-text-muted transition-colors hover:text-accent"
-            >
-              {t("home.upcomingShows")}
-            </Link>
+            {!nextShow && (
+              <Link
+                href="/conciertos"
+                className="px-7 py-3 text-xs tracking-wide-label text-text-muted transition-colors hover:text-accent"
+              >
+                {t("home.upcomingShows")}
+              </Link>
+            )}
           </div>
         </div>
 
@@ -107,13 +113,8 @@ export default function HomeContent({
           id="proximos-shows"
           className="scroll-mt-[61px] border-t border-line bg-bg-elevated md:scroll-mt-[110px]"
         >
-          <div className="mx-auto max-w-3xl px-6 py-20 sm:py-28">
-            <div className="mb-12 flex items-center gap-4">
-              <span className="text-sm tracking-wider-label text-text-muted">
-                {t("home.nextShow")}
-              </span>
-              <div className="h-px flex-1 bg-line" />
-            </div>
+          <div className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
+            <SectionTitle>{t("home.nextShow")}</SectionTitle>
 
             <NextShow concert={nextShow} />
 
@@ -132,12 +133,7 @@ export default function HomeContent({
         className="scroll-mt-[61px] border-t border-line bg-bg md:scroll-mt-[110px]"
       >
         <div className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
-          <div className="mb-12 flex items-center gap-4">
-            <span className="text-sm tracking-wider-label text-text-muted">
-              {t("home.latestRelease")}
-            </span>
-            <div className="h-px flex-1 bg-line" />
-          </div>
+          <SectionTitle>{t("home.latestRelease")}</SectionTitle>
 
           <div className="grid grid-cols-1 gap-10 md:grid-cols-[340px_1fr] md:gap-16">
             {latest.coverUrl ? (
@@ -165,9 +161,9 @@ export default function HomeContent({
                 {t(`type.${latest.type}` as DictKey).toUpperCase()} ·{" "}
                 {formatReleaseDate(latest.releaseDate, lang)}
               </span>
-              <h2 className="font-display mt-3 text-3xl tracking-wide-label text-text sm:text-4xl">
+              <h3 className="font-display mt-3 text-3xl tracking-wide-label text-text sm:text-4xl">
                 {latest.title}
-              </h2>
+              </h3>
               <ol className="mt-8 grid grid-cols-1 gap-x-8 gap-y-2 text-sm text-text-muted sm:grid-cols-2">
                 {latest.tracklist.map((track, i) => (
                   <li key={track} className="flex gap-3">
@@ -196,57 +192,24 @@ export default function HomeContent({
       </section>
 
       <section className="border-t border-line bg-bg-elevated">
-        <div className="mx-auto max-w-3xl px-6 py-20 sm:py-28">
-          <div className="mb-12 flex items-center gap-4">
-            <span className="text-sm tracking-wider-label text-text-muted">
-              {t("subscribe.title")}
-            </span>
-            <div className="h-px flex-1 bg-line" />
-          </div>
+        <div className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
+          <SectionTitle>{t("subscribe.title")}</SectionTitle>
 
-          <p className="mb-8 max-w-lg text-sm text-text-muted">
-            {t("subscribe.desc")}
-          </p>
-
-          <SubscribeForm />
+          <CalloutPanel
+            icon={<Mail size={30} />}
+            title={t("home.subscribeHeadline")}
+            desc={t("subscribe.desc")}
+          >
+            <SubscribeForm prominent />
+          </CalloutPanel>
         </div>
       </section>
 
       <section className="border-t border-line bg-bg">
         <div className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
-          <div className="mb-12 flex items-center gap-4">
-            <span className="text-sm tracking-wider-label text-text-muted">
-              {t("home.videos")}
-            </span>
-            <div className="h-px flex-1 bg-line" />
-          </div>
+          <SectionTitle>{t("home.videos")}</SectionTitle>
 
-          <a
-            href={youtubeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group flex flex-col items-start justify-between gap-8 border border-line bg-bg-elevated p-10 transition-colors hover:border-accent sm:flex-row sm:items-center"
-          >
-            <div className="flex items-center gap-5">
-              <YoutubeIcon
-                size={34}
-                className="text-text-muted transition-colors group-hover:text-accent"
-              />
-              <div>
-                <span className="font-display block text-xl font-semibold tracking-wide-label text-text">
-                  YouTube
-                </span>
-                <span className="mt-1 block max-w-md text-sm text-text-muted">
-                  {t("home.videosDesc")}
-                </span>
-              </div>
-            </div>
-            <span className="flex shrink-0 items-center gap-2 text-xs tracking-wide-label text-accent">
-              {t("home.videosCta")} <ArrowRight size={14} />
-            </span>
-          </a>
-
-          <div className="mt-6 aspect-video w-full overflow-hidden rounded-xl bg-black">
+          <div className="aspect-video w-full overflow-hidden rounded-xl bg-black">
             <iframe
               title="YouTube Playlist"
               src={`https://www.youtube.com/embed/videoseries?list=${youtubePlaylistId}`}
@@ -259,17 +222,21 @@ export default function HomeContent({
               className="block w-full"
             />
           </div>
+
+          <a
+            href={youtubeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-8 inline-flex w-fit items-center gap-2 border-b border-accent-dim pb-1 text-xs tracking-wide-label text-accent transition-opacity hover:opacity-75"
+          >
+            {t("home.videosCta")} <ArrowRight size={14} />
+          </a>
         </div>
       </section>
 
       <section className="border-t border-line bg-bg-elevated">
         <div className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
-          <div className="mb-12 flex items-center gap-4">
-            <span className="text-sm tracking-wider-label text-text-muted">
-              {t("home.playlist")}
-            </span>
-            <div className="h-px flex-1 bg-line" />
-          </div>
+          <SectionTitle>{t("home.playlist")}</SectionTitle>
 
           <p className="mb-6 text-sm text-text-muted">
             {t("home.playlistDesc")}
@@ -290,90 +257,49 @@ export default function HomeContent({
         </div>
       </section>
 
-      <section className="border-t border-line bg-bg">
-        <div className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
-          <div className="mb-12 flex items-center gap-4">
-            <span className="text-sm tracking-wider-label text-text-muted">
-              {t("home.press")}
-            </span>
-            <div className="h-px flex-1 bg-line" />
-          </div>
-
-          <Link
-            href="/prensa"
-            className="group flex flex-col items-start justify-between gap-8 border border-line bg-bg-elevated p-10 transition-colors hover:border-accent sm:flex-row sm:items-center"
-          >
-            <div className="flex items-center gap-5">
-              <Newspaper
-                size={30}
-                className="text-text-muted transition-colors group-hover:text-accent"
-              />
-              <div>
-                <span className="font-display block text-xl font-semibold tracking-wide-label text-text">
-                  {t("nav.press")}
-                </span>
-                <span className="mt-1 block max-w-md text-sm text-text-muted">
-                  {t("home.pressDesc")}
-                </span>
-              </div>
-            </div>
-            <span className="flex shrink-0 items-center gap-2 text-xs tracking-wide-label text-accent">
-              {t("home.pressCta")} <ArrowRight size={14} />
-            </span>
-          </Link>
-        </div>
-      </section>
-
       {bandaPhotos.length > 0 && (
-        <section className="border-t border-line bg-bg-elevated">
+        <section className="border-t border-line bg-bg">
           <div className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
-            <div className="mb-12 flex items-center gap-4">
-              <span className="text-sm tracking-wider-label text-text-muted">
-                {t("home.gallery")}
-              </span>
-              <div className="h-px flex-1 bg-line" />
-            </div>
+            <SectionTitle>{t("home.gallery")}</SectionTitle>
 
             <FotoCarousel photos={bandaPhotos} />
+
+            <Link
+              href="/banda/galeria"
+              className="mt-8 inline-flex w-fit items-center gap-2 border-b border-accent-dim pb-1 text-xs tracking-wide-label text-accent transition-opacity hover:opacity-75"
+            >
+              {t("home.galleryCta")} <ArrowRight size={14} />
+            </Link>
           </div>
         </section>
       )}
 
-      <section className="border-t border-line bg-bg">
-        <div className="mx-auto max-w-3xl px-6 py-20 sm:py-28">
-          <div className="mb-12 flex items-center gap-4">
-            <span className="text-sm tracking-wider-label text-text-muted">
-              {t("home.support")}
-            </span>
-            <div className="h-px flex-1 bg-line" />
-          </div>
+      <section className="border-t border-line bg-bg-elevated">
+        <div className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
+          <SectionTitle>{t("home.support")}</SectionTitle>
 
-          <p className="mb-10 max-w-lg text-sm text-text-muted">
-            {t("home.supportDesc")}
-          </p>
-
-          <a
-            href={paypalUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex w-fit items-center gap-2 border border-text px-7 py-3 text-xs tracking-wide-label text-text transition-colors hover:border-accent hover:text-accent"
+          <CalloutPanel
+            icon={<PayPalIcon size={30} />}
+            title={t("home.supportHeadline")}
+            desc={t("home.supportDesc")}
           >
-            <PayPalIcon size={16} />
-            {t("home.supportCta")}
-          </a>
+            <a
+              href={paypalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex w-full items-center justify-center gap-3 border border-accent bg-accent px-7 py-4 text-xs font-semibold tracking-wide-label text-black transition-colors hover:border-text hover:bg-text"
+            >
+              {t("home.supportCta")} <ArrowRight size={14} />
+            </a>
+          </CalloutPanel>
         </div>
       </section>
 
-      <section className="border-t border-line bg-bg-elevated">
+      <section className="border-t border-line bg-bg">
         <div className="mx-auto max-w-6xl px-6 py-20 sm:py-28">
-          <div className="mb-12 flex items-center gap-4">
-            <span className="text-sm tracking-wider-label text-text-muted">
-              {t("home.quickLinks")}
-            </span>
-            <div className="h-px flex-1 bg-line" />
-          </div>
+          <SectionTitle>{t("home.quickLinks")}</SectionTitle>
 
-          <div className="grid grid-cols-1 gap-px overflow-hidden border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-px overflow-hidden border border-line bg-line lg:grid-cols-3">
             <QuickLink
               href="/conciertos"
               icon={<CalendarDays size={22} />}
@@ -393,14 +319,106 @@ export default function HomeContent({
               desc={t("home.qlBandDesc")}
             />
             <QuickLink
+              href="/banda/galeria"
+              icon={<Images size={22} />}
+              label={t("nav.gallery")}
+              desc={t("home.qlGalleryDesc")}
+            />
+            <QuickLink
               href="/encuesta"
               icon={<ClipboardList size={22} />}
               label={t("nav.survey")}
               desc={t("home.qlSurveyDesc")}
             />
+            <QuickLink
+              href="/prensa"
+              icon={<Newspaper size={22} />}
+              label={t("nav.press")}
+              desc={t("home.pressDesc")}
+            />
           </div>
         </div>
       </section>
+    </div>
+  );
+}
+
+function SectionTitle({ children }: { children: ReactNode }) {
+  return (
+    <div className="mb-10 flex items-center gap-5 sm:mb-12">
+      <h2 className="font-display text-xl leading-tight tracking-wide-label text-text sm:text-3xl">
+        {children}
+      </h2>
+      <div className="h-px flex-1 bg-line-strong" />
+    </div>
+  );
+}
+
+function HeroShow({ show }: { show: Concert }) {
+  const { t, lang } = useLanguage();
+  const date = new Date(`${show.date}T12:00:00`)
+    .toLocaleDateString(lang === "en" ? "en-US" : "es-CL", {
+      day: "numeric",
+      month: "short",
+    })
+    .replace(".", "")
+    .toUpperCase();
+  const className =
+    "group mt-8 flex items-stretch border border-accent bg-black/60 text-left transition-colors hover:bg-black/85";
+  const content = (
+    <>
+      <span className="font-display flex items-center border-r border-accent/40 px-4 py-3 text-base font-semibold tracking-wide whitespace-nowrap text-accent sm:px-5 sm:text-xl">
+        {date}
+      </span>
+      <span className="flex flex-col justify-center px-4 py-3 sm:px-5">
+        <span className="text-[11px] text-text-muted">{t("home.nextShow")}</span>
+        <span className="text-sm text-text">{show.venue}</span>
+      </span>
+      <span className="flex items-center gap-2 bg-accent px-4 text-xs font-semibold text-black transition-colors group-hover:bg-text sm:px-5">
+        {show.ticketUrl && t("home.tickets")} <ArrowRight size={14} />
+      </span>
+    </>
+  );
+
+  return show.ticketUrl ? (
+    <a
+      href={show.ticketUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={className}
+    >
+      {content}
+    </a>
+  ) : (
+    <Link href="/conciertos" className={className}>
+      {content}
+    </Link>
+  );
+}
+
+function CalloutPanel({
+  icon,
+  title,
+  desc,
+  children,
+}: {
+  icon: ReactNode;
+  title: string;
+  desc: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="grid grid-cols-1 items-center gap-10 border border-accent-dim bg-bg-card p-8 sm:p-12 lg:grid-cols-[1fr_400px] lg:gap-16">
+      <div>
+        <div className="text-accent">{icon}</div>
+        <h3 className="font-display mt-6 text-balance text-2xl leading-tight tracking-wide text-text sm:text-4xl">
+          {title}
+        </h3>
+        <p className="mt-4 max-w-lg text-sm leading-relaxed text-text-muted sm:text-base">
+          {desc}
+        </p>
+      </div>
+      <div>{children}</div>
     </div>
   );
 }
@@ -419,12 +437,12 @@ function QuickLink({
   external?: boolean;
 }) {
   const content = (
-    <div className="group flex h-full flex-col justify-between bg-bg-elevated p-8 transition-colors hover:bg-bg-card">
+    <div className="group flex h-full flex-col justify-between bg-bg-elevated p-5 sm:p-8 transition-colors hover:bg-bg-card">
       <div className="text-text-muted transition-colors group-hover:text-accent">
         {icon}
       </div>
-      <div className="mt-10">
-        <span className="font-display block text-lg font-semibold tracking-wide-label text-text">
+      <div className="mt-8 sm:mt-10">
+        <span className="font-display block text-base font-semibold tracking-wide text-text sm:text-lg sm:tracking-wide-label">
           {label}
         </span>
         <span className="mt-1 block text-xs text-text-faint">{desc}</span>

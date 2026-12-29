@@ -42,6 +42,13 @@ const pages = {
       en: "The members of The Antarctica Project.",
     },
   },
+  "/banda/galeria": {
+    title: { es: "Galería", en: "Gallery" },
+    description: {
+      es: "Fotos de The Antarctica Project en vivo, en la sala de ensayo y en la calle.",
+      en: "Photos of The Antarctica Project live, in the rehearsal room and on the street.",
+    },
+  },
   "/merch": {
     title: { es: "Merch", en: "Merch" },
     description: {
